@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Research · Maryam Shahbaz Ali</title>
+  <meta name="description" content="Research by Maryam Shahbaz Ali on retrieval, reranking, and evaluation for clinical question answering." />
+  <meta property="og:title" content="Research · Maryam Shahbaz Ali" />
+  <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#141413" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="site-name" href="./">Maryam Shahbaz Ali</a>
+      <nav class="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="work.html">Work</a></li>
+          <li><a href="research.html" aria-current="page">Research</a></li>
+          <li><a href="https://medium.com/@maryam.shahbazali">Writing</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+
+      <h1>Research</h1>
+      <p class="lede">
+        I study how to make language models dependable for clinical questions: what evidence
+        they retrieve, how that evidence is ranked, and how we tell whether an answer is right.
+      </p>
+      <p class="small">Research Trainee, Children's National Hospital · Feb 2026 – Now</p>
+
+      <section aria-labelledby="pubs">
+        <h2 id="pubs">Publications</h2>
+        <ul class="entries">
+          <li id="reranking">
+            <h3><a href="https://arxiv.org/abs/2610.01324">Evaluating Biomedical Reranking for LLM-Based Question Answering over Longitudinal Clinical Notes <span class="arrow">↗</span></a></h3>
+            <div class="meta">First author · arXiv preprint · Oct 2026</div>
+            <p class="authors"><strong>Maryam Shahbaz Ali</strong>, Laura B. Strachan, Caitlin Sherman, Mark Kovler, Eleanor Mackey, Syed Muhammad Anwar</p>
+            <p>
+              Patient-specific clinical questions are hard because the evidence is buried in one
+              patient's long record — scattered across encounters, repeated in copied-forward notes,
+              and phrased in different clinical terms. We tested whether biomedical reranking improves
+              evidence selection and downstream answers in a locally deployed RAG pipeline: PubMedBERT
+              dense retrieval and BM25 combined by weighted reciprocal-rank fusion, then MedCPT
+              cross-encoder reranking and Qwen3-8B generation, evaluated on 1,000 question–answer
+              pairs from a cohort of 200 bariatric surgery patients.
+            </p>
+
+            <figure class="chart" aria-labelledby="chart-title">
+              <p class="chart-title" id="chart-title">Reranking moved retrieval far more than answers</p>
+              <p class="chart-sub">1,000 clinical QA pairs · percent</p>
+              <ul class="legend">
+                <li><span class="key base"></span>Hybrid retrieval, no reranking</li>
+                <li><span class="key new"></span>+ MedCPT reranking</li>
+              </ul>
+
+              <div class="db" role="group" aria-label="Hit@10 rose from 46.6% to 60.6%. Answer correctness rose from 44.8% to 48.6%.">
+                <div class="db-row">
+                  <div class="db-label">Retrieval<small>Hit@10</small></div>
+                  <div class="db-track">
+                    <span class="db-link" style="--from:26.4%;--to:82.4%"></span>
+                    <span class="db-dot base" style="--x:26.4%" tabindex="0" role="img"
+                          aria-label="Hit@10 without reranking: 46.6%"
+                          data-value="46.6%" data-series="No reranking"></span>
+                    <span class="db-dot new" style="--x:82.4%" tabindex="0" role="img"
+                          aria-label="Hit@10 with MedCPT reranking: 60.6%"
+                          data-value="60.6%" data-series="With reranking"></span>
+                  </div>
+                  <div class="db-delta">+14.0 pts</div>
+                </div>
+
+                <div class="db-row">
+                  <div class="db-label">Answer correctness<small>judge-assessed</small></div>
+                  <div class="db-track">
+                    <span class="db-link" style="--from:19.2%;--to:34.4%"></span>
+                    <span class="db-dot base" style="--x:19.2%" tabindex="0" role="img"
+                          aria-label="Answer correctness without reranking: 44.8%"
+                          data-value="44.8%" data-series="No reranking"></span>
+                    <span class="db-dot new" style="--x:34.4%" tabindex="0" role="img"
+                          aria-label="Answer correctness with MedCPT reranking: 48.6%"
+                          data-value="48.6%" data-series="With reranking"></span>
+                  </div>
+                  <div class="db-delta">+3.8 pts</div>
+                </div>
+
+                <div class="db-axis" aria-hidden="true">
+                  <span></span>
+                  <div class="ticks">
+                    <span style="--x:0%">40%</span>
+                    <span style="--x:20%">45%</span>
+                    <span style="--x:40%">50%</span>
+                    <span style="--x:60%">55%</span>
+                    <span style="--x:80%">60%</span>
+                    <span style="--x:100%">65%</span>
+                  </div>
+                  <span></span>
+                </div>
+              </div>
+
+              <details class="table-view">
+                <summary>View as table</summary>
+                <table>
+                  <thead>
+                    <tr><th scope="col">Metric</th><th scope="col">No reranking</th><th scope="col">With reranking</th><th scope="col">Change</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row">Hit@10</th><td>46.6%</td><td>60.6%</td><td>+14.0 pts</td></tr>
+                    <tr><th scope="row">Mean reciprocal rank</th><td>0.237</td><td>0.325</td><td>+0.088</td></tr>
+                    <tr><th scope="row">Answer correctness</th><td>44.8%</td><td>48.6%</td><td>+3.8 pts</td></tr>
+                  </tbody>
+                </table>
+              </details>
+            </figure>
+
+            <p>
+              Reranking put the right evidence in front of the model far more often — Hit@10 rose 14
+              points and mean reciprocal rank went from 0.237 to 0.325 — but judge-assessed answer
+              correctness rose only 3.8 points. Gains in retrieval don't translate proportionally into
+              better answers, so retrieval quality and answer quality need to be evaluated as separate
+              dimensions of LLM performance.
+            </p>
+            <a class="more" href="https://arxiv.org/abs/2610.01324">Read on arXiv ↗</a>
+            <a class="more" href="https://www.linkedin.com/posts/maryamshahbazali_trustworthyai-rag-llmevaluation-activity-7523873401044799488-TOGr">The short version ↗</a>
+            <ul class="tags"><li>PubMedBERT</li><li>BM25</li><li>Rank fusion</li><li>MedCPT</li><li>Qwen3-8B</li><li>Local inference</li></ul>
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="ongoing">
+        <h2 id="ongoing">Ongoing work</h2>
+        <ul class="entries">
+          <li id="mirage">
+            <h3>Medical RAG benchmarking across 7,663 questions</h3>
+            <div class="meta">Children's National Hospital · 2026</div>
+            <p>
+              Systematically compared models and retrieval methods on 7,663 medical questions across
+              five MIRAGE benchmarks. Diagnosing retrieval and inference bottlenecks — including moving
+              from Qwen2.5-3B to Qwen3-8B — raised overall accuracy from <strong>46.8% to 58.7%</strong>,
+              with gains of +19.5 points on MedQA-US and +16.6 on MMLU-Med.
+            </p>
+            <ul class="tags"><li>MIRAGE</li><li>Qwen3-8B</li><li>vLLM</li><li>Benchmarking</li></ul>
+          </li>
+          <li>
+            <h3>Privacy-preserving evaluation</h3>
+            <div class="meta">Children's National Hospital · 2026</div>
+            <p>
+              This work runs within clinical privacy constraints, using locally deployed models and
+              patient-scoped retrieval to evaluate AI systems while protecting sensitive patient
+              information.
+            </p>
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="service">
+        <h2 id="service">Service</h2>
+        <ul class="entries">
+          <li>
+            <h3>Peer Reviewer, IEEE ICASSP 2027</h3>
+            <div class="meta">IEEE International Conference on Acoustics, Speech and Signal Processing · Nov 2026</div>
+            <p>Reviewed two conference submissions.</p>
+          </li>
+          <li>
+            <h3>CITI Program: Biomedical Research &amp; Responsible Conduct of Research</h3>
+            <div class="meta">Certified · Sep 2026</div>
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="writing">
+        <h2 id="writing">Writing about this work</h2>
+        <ul class="entries">
+          <li>
+            <h3><a href="https://www.linkedin.com/posts/maryamshahbazali_trustworthyai-rag-llmevaluation-activity-7523873401044799488-TOGr">Better evidence doesn't automatically produce better intelligence <span class="arrow">↗</span></a></h3>
+            <div class="meta">LinkedIn · Nov 2026</div>
+          </li>
+          <li>
+            <h3><a href="https://www.linkedin.com/posts/maryamshahbazali_glossary-activity-7521405769435602944-c7kp">A practical glossary for LLM evaluation <span class="arrow">↗</span></a></h3>
+            <div class="meta">LinkedIn · Oct 2026</div>
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="interests">
+        <h2 id="interests">Interests</h2>
+        <ul class="plain-list">
+          <li>Healthcare AI and clinical NLP</li>
+          <li>LLM evaluation and trustworthy AI</li>
+          <li>Human-centered and explainable AI</li>
+          <li>Neuromorphic computing</li>
+        </ul>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Maryam Shahbaz Ali</span>
+      <span>Set in Newsreader &amp; Inter</span>
+    </div>
+  </footer>
+</body>
+</html>

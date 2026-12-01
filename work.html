@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Work · Maryam Shahbaz Ali</title>
+  <meta name="description" content="Selected projects by Maryam Shahbaz Ali in explainable AI, fraud analytics, credit risk, fair lending, and forecasting." />
+  <meta property="og:title" content="Work · Maryam Shahbaz Ali" />
+  <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#141413" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="site-name" href="./">Maryam Shahbaz Ali</a>
+      <nav class="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="work.html" aria-current="page">Work</a></li>
+          <li><a href="research.html">Research</a></li>
+          <li><a href="https://medium.com/@maryam.shahbazali">Writing</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+
+      <h1>Work</h1>
+      <p class="lede">
+        Selected projects, mostly about making models explain themselves to the people who
+        have to act on them.
+      </p>
+
+      <section aria-labelledby="projects">
+        <h2 id="projects">Projects</h2>
+        <ul class="entries">
+
+          <li id="fraudlens">
+            <h3>FraudLens — from alerts to insights</h3>
+            <div class="meta">Aug – Dec 2025 · GW Business Analytics Practicum</div>
+            <p>
+              An explainable decision-support prototype for post-alert fraud investigations. An
+              Explainable Boosting Machine scores risk, SHAP values and waterfall plots break down each
+              alert, and a retrieval-augmented chatbot answers analysts' questions — why an alert fired,
+              which features drove it, how similar alerts behaved — grounded in validated model outputs.
+              Estimated <strong>30–50% potential reduction</strong> in investigation time.
+            </p>
+            <p class="small">Winner, GW School of Business AI Case Competition — judged by Capital One, EY, FI Consulting, and Mizuho.</p>
+            <a class="more" href="https://github.com/tsjmaryam/FraudLens-AI-Chatbot">Code ↗</a>
+            <a class="more" href="https://medium.com/@maryam.shahbazali/from-black-box-alerts-to-trustworthy-decisions-building-an-explainable-fraud-investigation-system-65f383dddd3e">Technical article ↗</a>
+            <ul class="tags"><li>Python</li><li>EBM</li><li>SHAP</li><li>RAG</li><li>Streamlit</li></ul>
+          </li>
+
+          <li id="hospital">
+            <h3>Hospital++ — explainable medical logistics</h3>
+            <div class="meta">Full-stack explainable AI · Healthcare operations</div>
+            <p>
+              A full-stack decision-support system that turns complex medical logistics data into
+              real-time, interpretable risk insights, so teams can spot supply-chain vulnerabilities
+              and operational bottlenecks early. Microservices on FastAPI, React, PostgreSQL, Docker,
+              and NATS, with Explainable Boosting Machines scoring every prediction.
+            </p>
+            <ul class="tags"><li>FastAPI</li><li>React</li><li>PostgreSQL</li><li>Docker</li><li>NATS</li><li>EBM</li></ul>
+          </li>
+
+          <li id="cecl">
+            <h3>CECL credit-loss forecasting &amp; stress testing</h3>
+            <div class="meta">Federal Reserve Bank of St. Louis · Jun – Aug 2025</div>
+            <p>
+              A CECL-aligned tool that forecasts lifetime credit losses from GDP, unemployment, home
+              prices, and delinquency rates, combining ARIMAX with interpretable ML. It improved
+              accuracy by <strong>about 5% RMSE</strong> and produces governance-ready outputs for
+              scenario analysis and backtesting.
+            </p>
+            <ul class="tags"><li>R</li><li>ARIMAX</li><li>Interpretable ML</li><li>Stress testing</li><li>CECL</li></ul>
+          </li>
+
+          <li id="fair-lending">
+            <h3>Fair lending analysis</h3>
+            <div class="meta">Mar – May 2025 · Team project</div>
+            <p>
+              Interpretable GBM and EBM models for mortgage lending decisions on HMDA data
+              (<strong>AUC 0.829</strong>), with SHAP explanations and Adverse Impact Ratio testing to
+              find and remediate bias — reaching AIR of 0.855 (Black vs. White applicants) and 0.948
+              (female vs. male) — for transparent, audit-ready results.
+            </p>
+            <ul class="tags"><li>Python</li><li>GBM</li><li>EBM</li><li>SHAP</li><li>Fairness testing</li></ul>
+          </li>
+
+          <li id="bikeshare">
+            <h3>Capital Bikeshare demand forecasting</h3>
+            <div class="meta">Mar – May 2025 · Independent</div>
+            <p>
+              Forecast daily station pickups and drop-offs from weather and trip data, comparing eight
+              model families under a fixed-capacity cost function that penalizes unmet demand. LASSO
+              won on both accuracy (R² 0.85, RMSE 4.4) and lowest out-of-sample cost.
+            </p>
+            <a class="more" href="https://github.com/tsjmaryam/Capital-Bikeshare-Demand-Forecasting">Code ↗</a>
+            <ul class="tags"><li>Python</li><li>scikit-learn</li><li>LASSO</li><li>Cost-based evaluation</li></ul>
+          </li>
+
+          <li id="iowa">
+            <h3>Market entry analytics — Iowa liquor sales</h3>
+            <div class="meta">Nov – Dec 2024 · Team lead</div>
+            <p>
+              A consulting simulation advising a regional retailer on expanding into Iowa. I led the
+              data pipeline: 2.5M+ sales records on a custom EC2 instance with PostgreSQL and
+              JupyterLab, a star-schema model, SQL analysis of demand and vendors, and Power BI
+              dashboards of seasonal and geographic patterns.
+            </p>
+            <a class="more" href="https://github.com/tsjmaryam/Iowa-Liquor-Sales-Analysis-for-Market-Entry">Code ↗</a>
+            <ul class="tags"><li>AWS EC2</li><li>PostgreSQL</li><li>Star schema</li><li>Power BI</li></ul>
+          </li>
+
+        </ul>
+        <p class="small" style="margin-top:2rem">More on <a href="https://github.com/tsjmaryam">GitHub ↗</a></p>
+      </section>
+
+      <section aria-labelledby="how">
+        <h2 id="how">How I work</h2>
+        <dl class="pairs">
+          <dt>Evidence first</dt>
+          <dd>I validate ideas with experiments, benchmarks, and measurable improvements, not assumptions.</dd>
+          <dt>Trustworthy by design</dt>
+          <dd>Explainability, fairness, and transparency are requirements, not afterthoughts.</dd>
+          <dt>End to end</dt>
+          <dd>I like taking a project from research and modeling through APIs and interfaces to something people use.</dd>
+          <dt>Collaborative</dt>
+          <dd>I work closely with researchers, clinicians, product, and engineering on practical problems.</dd>
+        </dl>
+      </section>
+
+      <section aria-labelledby="toolkit">
+        <h2 id="toolkit">Toolkit</h2>
+        <dl class="pairs">
+          <dt>Data science &amp; statistics</dt>
+          <dd>Python, SQL, R, pandas, NumPy, statistical analysis, hypothesis testing, model evaluation, cohort analysis, customer segmentation, KPI development, data visualization</dd>
+          <dt>Machine learning</dt>
+          <dd>scikit-learn, XGBoost, LightGBM, PyTorch, TensorFlow, feature engineering, predictive modeling, time series forecasting</dd>
+          <dt>Experimentation &amp; evaluation</dt>
+          <dd>Benchmark design, evaluation metrics, comparative model testing, error analysis, information retrieval evaluation, data quality validation</dd>
+          <dt>Applied AI &amp; explainability</dt>
+          <dd>RAG, LLM evaluation, dense retrieval, BM25, biomedical reranking, SHAP, Explainable Boosting Machines, fairness assessment</dd>
+          <dt>Data engineering &amp; tools</dt>
+          <dd>PostgreSQL, BigQuery, ETL, Apache Spark, Google Cloud, Vertex AI, AWS, Git, FastAPI, Docker, vLLM, Tableau, Streamlit</dd>
+        </dl>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Maryam Shahbaz Ali</span>
+      <span>Set in Newsreader &amp; Inter</span>
+    </div>
+  </footer>
+</body>
+</html>
